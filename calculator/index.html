@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roofing growth calculator</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4ef,#111412);--card:light-dark(#fbfbf8,#1b1f1c);--ink:light-dark(#1e1f22,#eef0ea);--mute:light-dark(#5c5a57,#a9ada5);--line:light-dark(#dfe1d8,#2c312d);--g:light-dark(#426f40,#8db58a);--lime:#8db58a;--dark:#1e1f22}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Oswald',system-ui,sans-serif;text-transform:uppercase;line-height:1.05;margin:0;letter-spacing:.3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--dark);color:#f2ede6}
+.top h1{font-size:clamp(34px,5vw,52px);color:var(--lime)}
+.top p{color:#c9c4bd;margin:10px 0 0;max-width:620px}
+.big{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:24px}
+.big div{display:flex;flex-direction:column}
+.big b{font-family:'Oswald',sans-serif;font-size:clamp(36px,5vw,56px);color:#fff;line-height:1.05}
+.big span{color:#c9c4bd;font-size:15px}
+</style>
+<header class="top band"><div class="wrap">
+<h1>Your first 3 months</h1>
+<p>Put in your own close rate and average roof. The math updates as you type.</p>
+<div class="big">
+<div><b id="bJobs"></b><span>roofs closed</span></div>
+<div><b id="bLeft"></b><span>revenue after marketing</span></div>
+</div>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.panel h2{font-size:24px;color:var(--g);margin-bottom:12px}
+label{display:block;font-weight:500;margin:14px 0 6px}
+label small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.in{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px}
+.in:focus-within{outline:3px solid var(--lime);outline-offset:1px}
+.in span{color:var(--mute)}
+.in input{width:100%;font:500 18px 'DM Sans',sans-serif;color:var(--ink);background:transparent;border:0;padding:10px 6px;min-height:46px;text-align:right}
+.in input:focus{outline:none}
+table{width:100%;border-collapse:collapse;font-size:17px}
+td{padding:13px 6px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:500;white-space:nowrap}
+tr.tot td{font-weight:700;font-size:20px;color:var(--g);border-bottom:0;padding-top:16px}
+tr.sub td{color:var(--mute)}
+.half{margin-top:16px;padding:14px 16px;border-radius:12px;background:light-dark(#e3ecdd,#1f2c22)}
+.fine{color:var(--mute);font-size:14px;margin:16px 0 0}
+</style>
+<main class="band"><div class="wrap grid">
+<section class="panel" aria-labelledby="h1">
+<h2 id="h1">Your numbers</h2>
+<form id="f" autocomplete="off">
+<label for="ins">Booked inspections<small>Our guarantee is 15 or more in 3 months</small></label>
+<div class="in"><input id="ins" type="number" inputmode="decimal" min="0" step="1"></div>
+<label for="close">Your close rate<small>Out of 10 inspections, how many sign</small></label>
+<div class="in"><input id="close" type="number" inputmode="decimal" min="0" max="100" step="1"><span>%</span></div>
+<label for="job">Average job value<small>A full replacement</small></label>
+<div class="in"><span>$</span><input id="job" type="number" inputmode="decimal" min="0" step="500"></div>
+<label for="insr">Insurance jobs<small>Share of jobs paid by insurance (4% instead of 5%)</small></label>
+<div class="in"><input id="insr" type="number" inputmode="decimal" min="0" max="100" step="5"><span>%</span></div>
+<label for="ads">Ad spend, 3 months<small>$50 a day is about $4,500</small></label>
+<div class="in"><span>$</span><input id="ads" type="number" inputmode="decimal" min="0" step="100"></div>
+</form>
+</section>
+
+<section class="panel" aria-labelledby="h2">
+<h2 id="h2">The math</h2>
+<table><tbody id="t"></tbody></table>
+<div class="half" id="half"></div>
+<p class="fine">Revenue after marketing, not take-home: materials and crew still come out of it. Our percentage is 5% on retail jobs and 4% on insurance jobs, paid as you get paid.</p>
+</section>
+</div></main>
+
+<script>
+{
+const SETUP=1500,KEY='roofCalcSimple.v1';
+let v={ins:15,close:30,job:12000,insr:0,ads:4500};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)v={...v,...s}}catch(e){}
+const $=id=>document.getElementById(id);
+const usd=n=>(n<0?'−$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US');
+const n1=n=>(Math.round(n*10)/10).toLocaleString('en-US',{maximumFractionDigits:1});
+['ins','close','job','insr','ads'].forEach(k=>{$(k).value=v[k]});
+function calc(rate){const jobs=v.ins*rate/100,rev=jobs*v.job,fee=rev*((1-v.insr/100)*.05+(v.insr/100)*.04),left=rev-SETUP-v.ads-fee;return{jobs,rev,fee,left}}
+function render(){
+ const r=calc(v.close),h=calc(v.close/2);
+ $('bJobs').textContent=n1(r.jobs);$('bLeft').textContent=usd(r.left);
+ const rows=[['Booked inspections',n1(v.ins)],['Your close rate',n1(v.close)+'%'],['Jobs closed',n1(r.jobs)],['Average job value',usd(v.job)],['Revenue',usd(r.rev)],['Setup','−$1,500','sub'],['Ad spend (3 months)',usd(-v.ads),'sub'],['Our 5% retail / 4% insurance',usd(-r.fee),'sub'],['Revenue after marketing',usd(r.left),'tot']];
+ $('t').innerHTML=rows.map(x=>'<tr'+(x[2]?' class="'+x[2]+'"':'')+'><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('');
+ $('half').textContent='Even at half your close rate ('+n1(v.close/2)+'%), that’s '+n1(h.jobs)+' jobs and '+usd(h.left)+' in revenue after marketing.';
+}
+$('f').addEventListener('input',e=>{const x=parseFloat(e.target.value);v[e.target.id]=isNaN(x)?0:x;try{localStorage.setItem(KEY,JSON.stringify(v))}catch(_){}render()});
+render();
+}
+</script>
+</body>
+</html>
