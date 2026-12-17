@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Roofer onboarding SOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--soft:light-dark(#4a5a52,#a9bdb1);--line:light-dark(#dfe9e3,#1d3428);--mist:light-dark(#eafaf2,#0e2419);--g:#00a862;--gd:light-dark(#006b3f,#5fd69e);--band:light-dark(#00a862,#0b5a37);--cl:light-dark(#e8a317,#d99a1c);--clt:light-dark(#fff3d6,#3a2a05);--amber:light-dark(#8a5a00,#f0c069);--wait:light-dark(#b9c7bf,#3c5246)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+// PASSCODE: change the text between the quotes to set a new passcode.
+window.SOP_PASSCODE='roofer14';
+try{if(localStorage.getItem('tova-sop-pass')!==window.SOP_PASSCODE)document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}
+</script>
+<style>
+#gate{display:none}
+html.locked body>*:not(#gate){display:none!important}
+html.locked #gate{display:grid;place-items:center;min-height:100vh;padding:20px}
+#gate form{width:min(100%,340px);display:grid;gap:10px;text-align:center}
+#gate h1{font-size:26px}
+#gate input{height:48px;border-radius:10px;border:1px solid var(--line);padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+#gate button{height:48px;border-radius:10px;border:0;background:var(--g);color:#fff;font-weight:600;font-size:16px;cursor:pointer}
+#gerr{color:#c0392b;font-size:14px;min-height:20px;margin:0}
+</style>
+</head>
+<body>
+<div id="gate"><form id="gform"><h1>Roofer onboarding SOP</h1><label for="gpass">Enter the passcode</label><input id="gpass" type="password" autocomplete="current-password" autofocus><button type="submit">Open</button><p id="gerr" role="alert"></p></form></div>
+<script>
+document.getElementById('gform').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('gpass').value.trim();
+if(v===window.SOP_PASSCODE){try{localStorage.setItem('tova-sop-pass',v)}catch(_){}document.documentElement.classList.remove('locked')}else{document.getElementById('gerr').textContent='That passcode is not right.'}});
+</script>
+
+<style>
+header{background:var(--band);color:#fff;padding:26px 0 20px}
+header h1{font-size:clamp(30px,6vw,46px);font-weight:700}
+header p{margin:8px 0 0;max-width:66ch;opacity:.92}
+.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:16px}
+.setup label{font-size:13px;display:block;opacity:.9}
+.setup input{width:100%;height:44px;border-radius:10px;border:0;padding:0 12px;font-size:16px;background:#fff;color:#0b0b10}
+.setup small{display:block;font-size:12px;margin-top:4px;opacity:.9}
+.kpis{display:flex;gap:28px;flex-wrap:wrap;margin-top:16px}
+.kpis div{font-size:14px;opacity:.92}
+.kpis b{display:block;font:700 clamp(28px,6vw,40px)/1.1 "Space Grotesk",sans-serif}
+.meter{height:10px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Roofer onboarding: payment to launch in 14 days</h1>
+    <p>Pick the payment date and every step lands on the calendar. The 90-day guarantee starts on launch day, not on payment day.</p>
+    <div class="setup">
+      <div><label for="client">Client</label><input id="client" placeholder="Roofing company name"></div>
+      <div><label for="paid">Payment received on</label><input id="paid" type="date"><small id="dnote"></small></div>
+      <div><label for="plan">Payment (full or 50%)</label><input id="plan" placeholder="e.g. 50% — balance due before launch"></div>
+    </div>
+    <div class="kpis">
+      <div><b id="launch">—</b>Target launch (day 14)</div>
+      <div><b id="pct">0%</b><span id="cnt">steps done</span></div>
+    </div>
+    <div class="meter"><i id="bar"></i></div>
+  </div>
+</header>
+
+<style>
+.cal{padding:22px 0 10px}
+.cal h2{font-size:clamp(24px,4.5vw,32px)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:8px 0 12px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;background:var(--c)}
+.gantt{display:grid;grid-template-columns:minmax(150px,210px) repeat(15,minmax(46px,1fr));min-width:860px;border-top:1px solid var(--line)}
+.gantt>div{border-bottom:1px solid var(--line);min-height:42px}
+.dh{font-size:12px;text-align:center;padding:6px 0;color:var(--soft);line-height:1.25}
+.dh b{display:block;font:600 15px "Space Grotesk",sans-serif;color:var(--ink)}
+.dh.we{background:var(--mist)}
+.dh.today{background:var(--g);color:#fff}.dh.today b{color:#fff}
+.lab{font-size:13px;font-weight:600;padding:8px 8px 8px 0;display:flex;align-items:center;gap:6px;line-height:1.25}
+.lab a{color:inherit;text-decoration:none}
+.lab.ok{color:var(--soft);text-decoration:line-through}
+.cell{position:relative}
+.cell.we{background:var(--mist)}
+.bar{grid-row:auto;align-self:center;margin:7px 2px;border-radius:7px;font-size:12px;font-weight:600;padding:5px 7px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;min-height:28px;display:flex;align-items:center}
+.bar.you{background:var(--g)}
+.bar.client{background:var(--cl);color:#20170a}
+.bar.wait{background:repeating-linear-gradient(135deg,var(--wait) 0 6px,transparent 6px 12px);color:var(--ink);border:1px dashed var(--soft)}
+.bar.go{background:var(--ink);color:var(--bg)}
+.bar.ok{opacity:.45}
+.hint{font-size:13px;color:var(--soft);margin:8px 0 0}
+</style>
+<section class="cal">
+  <div class="wrap">
+    <h2>Calendar</h2>
+    <div class="legend"><span style="--c:var(--g)">You / Tova team</span><span style="--c:var(--cl)">Client</span><span style="--c:var(--wait)">Waiting (A2P approval)</span><span style="--c:var(--ink)">Launch</span></div>
+    <div class="scroll"><div class="gantt" id="gantt"></div></div>
+    <p class="hint">Tap a bar to jump to its checklist. Shaded columns are weekends, and today is highlighted in green. Durations are my suggested estimates; the two that can slip are the client's filming and A2P approval.</p>
+  </div>
+</section>
+
+<style>
+.road{background:var(--mist);border-block:1px solid var(--line);padding:10px 0;margin-top:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600;font-size:14px}
+.btn.pri{background:var(--g);color:#fff;border-color:var(--g)}
+.tg{display:inline-flex;align-items:center;gap:6px;font-size:14px;min-height:44px;cursor:pointer}
+.tg input{width:20px;height:20px;accent-color:var(--g)}
+#msg{font-size:13px;color:var(--gd)}
+</style>
+<div class="road"><div class="wrap tools">
+  <button class="btn pri" id="copyClient">Copy the client's to-do list</button>
+  <label class="tg"><input type="checkbox" id="hide"> Hide finished</label>
+  <button class="btn" id="reset">Start a new client</button>
+  <span id="msg" role="status"></span>
+</div></div>
+
+<style>
+main{padding:10px 0 40px}
+.st{border-top:2px solid var(--ink);padding:20px 0 6px;scroll-margin-top:16px}
+.st-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.st h3{font-size:clamp(20px,4vw,26px)}
+.when{font-size:14px;color:var(--gd);font-weight:600}
+.goal{color:var(--soft);margin:6px 0 10px;max-width:72ch}
+.warn{background:var(--mist);border-inline-start:4px solid var(--amber);padding:10px 12px;border-radius:6px;font-size:14px;margin:0 0 10px}
+ul.items{list-style:none;padding:0;margin:0}
+.it{border-bottom:1px solid var(--line)}
+.row{display:flex;gap:12px;align-items:flex-start;padding:10px 0}
+.row input{flex:none;width:24px;height:24px;margin-top:2px;accent-color:var(--g);cursor:pointer}
+.row label{flex:1;cursor:pointer;font-weight:500}
+.it.on .row label{color:var(--soft);text-decoration:line-through}
+.who{flex:none;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--mist);color:var(--gd);margin-top:2px}
+.who.client{background:var(--clt);color:var(--amber)}
+.more{flex:none;width:44px;height:36px;margin-top:-6px;border:0;background:none;color:var(--soft);cursor:pointer;font-size:20px}
+.det{display:none;padding:0 0 14px 36px;color:var(--soft);font-size:15px}
+.det ul{margin:4px 0;padding-left:18px}
+.it.open .det{display:block}
+.it.open .more{transform:rotate(180deg)}
+body.hide .it.on{display:none}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--soft);font-size:13px}
+</style>
+<main><div class="wrap" id="steps"></div></main>
+<footer><div class="wrap">Tova Systems · roofing onboarding SOP · ticks and the payment date save in this browser only</div></footer>
+
+<script>
+{
+// [id, title, lane, startDay, days, goal, warn, items[[who,text,detail]]]
+const S=[
+['sign','Service agreement signed','you',0,1,'Signed first, then paid, both on day 0. The agreement says what they\'re paying for, so the payment link goes out with it or right after.','',[
+['you','Send the service agreement with the payment link','Fill in client name, price, payment plan (full or 50%), ad budget minimum and the guarantee terms.'],
+['client','Client signs the agreement','Attend inspections, send quotes within 48 hours, mark outcomes in the CRM, keep at least $50/day ad spend. The 90 days start at ad launch.'],
+['you','Save the signed copy in the client folder','']]],
+['pay','Receive payment','you',0,1,'Lock in the deal and get the client moving the same day.','',[
+['you','Confirm payment (full or 50%) and log it','If 50%, put the balance due date on your calendar, before launch.'],
+['you','Send the receipt','Note the amount paid and any balance due.'],
+['you','Send welcome text + email','<a href="https://docs.google.com/forms/d/e/1FAIpQLSe7uajFprDklrQMn-kcQoDbkbacvMypbnAjudX4A5BbspqG2g/viewform">Intake form link</a> and onboarding call booking link. Aim to book the call for day 2.']]],
+['intake','Intake form (basics)','client',0,2,'Short form: only what you need to open GoHighLevel and register A2P. Strategy questions move to the call.','',[
+['client','Client submits the intake form',`<p><a href="https://docs.google.com/forms/d/e/1FAIpQLSe7uajFprDklrQMn-kcQoDbkbacvMypbnAjudX4A5BbspqG2g/viewform">Open the intake form</a></p><ul><li>Name, business name, legal name <b>exactly</b> as on the EIN letter, EIN</li><li>Business type (LLC, corporation, sole prop)</li><li>Address, business phone, website, working hours, time zone</li><li>Authorized contact for A2P: full name, job title, email, cell</li><li>Cell + email for lead alerts, email to use with customers</li><li>Facebook page URL, Instagram handle, Google Business Profile link</li><li>Does someone else manage their website? Who?</li><li>Do they use CompanyCam?</li><li>Has the onboarding call been booked? (Yes/No)</li></ul>`],
+['you','Check legal name and EIN match the EIN letter','A mismatch is the most common A2P rejection.'],
+['you','Make sure the call is booked','If not, send the booking link again the same day.']]],
+['ghl','Open GoHighLevel account','you',1,1,'Use the intake answers to set up their sub-account before the call.','',[
+['you','Create the sub-account','Business info, time zone, logo, owner as a user, lead notifications to their cell and email.'],
+['you','Fill in the business profile for A2P','Trust Center: legal name, EIN, business type, address, authorized contact.'],
+['you','Send the owner the LeadConnector app invite','So they can log in during the call.']]],
+['call','Onboarding call + access','you',2,1,'Collect the strategy info and get every access done live, on the call. Send the <a href="https://docs.google.com/forms/d/e/1FAIpQLSfE0i283wQJAg69hWR6xxMxExXnW3yf_yG41a34b2yEjo-0fQ/viewform">onboarding form</a> once the call is booked, so they fill in the short answers before it.','',[
+['you','Strategy questions',`<p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfE0i283wQJAg69hWR6xxMxExXnW3yf_yG41a34b2yEjo-0fQ/viewform">Open the onboarding form</a>. Go over their answers and ask the long ones live.</p><ul><li>Ideal customer, homes or roof types they don't want</li><li>Average repair and replacement price</li><li>Insurance vs retail mix, free inspections?</li><li>Offers for ads: discounts, financing (lender + terms), warranty, bundles</li><li>Crews, inspectors, who follows up, capacity, close rates</li><li>Estimate process step by step, and how quotes are sent</li><li>Competitors, storm activity, seasons</li><li>Monthly ad budget (at least $1,500)</li></ul>`],
+['client','Give Facebook + Instagram access','Add Tova as partner in Business Manager: page, Instagram, dataset/pixel. Create or add the ad account and put a payment card on it.'],
+['you','Sync their calendar to the GoHighLevel calendar','Google or Outlook. Set inspection hours, max per day and buffer.'],
+['client','Give CompanyCam access','Check their logo is on photos.'],
+['client','Give website access (or their web person\'s contact)','Needed for the chat widget, privacy policy and terms pages.'],
+['you','Set filming dates and confirm launch date','Ad videos around days 6–9, quote video around days 8–11.']]],
+['a2p','A2P registration','you',2,2,'Start right after the call. Approval is what can hold up texting at launch.','',[
+['you','Buy a local phone number in their area code','This is also the number for missed-call text-back.'],
+['you','Set up the opt-in','Facebook instant form with consent disclaimer, or a website chat widget with a consent checkbox.'],
+['you','Privacy policy and terms pages (if missing)','Include SMS terms and that mobile info isn\'t shared with third parties.'],
+['you','Add consent language to every opt-in','Company name, message types, frequency varies, msg & data rates may apply, STOP to opt out, HELP for help, links to both pages.'],
+['you','Submit brand and campaign','Use case, description, 2+ sample messages with company name and opt-out wording, opt-in description with URL/screenshots.']]],
+['wait','Waiting on A2P approval','wait',4,8,'Check every day or two and fix any rejection right away.','Approval can take a few days to a few weeks. If it\'s not approved by day 14, decide with the client: launch with calls and email, or wait.',[
+['you','A2P brand approved',''],['you','A2P campaign approved','']]],
+['plan','Monthly ad plan','you',3,2,'Plan the whole first month of ads so the scripts come from it.','',[
+['you','Pick angles and hooks','From their offers: financing, discount, warranty, storm, owner on camera.'],
+['you','Decide how many videos and statics','And the campaign/ad set test structure and budget split.']]],
+['scripts','Ad scripts + filming guide','you',4,2,'Write from the ad plan, send to the client by end of day 5.','',[
+['you','Write the ad video scripts','Several hooks per script.'],
+['you','Write the filming guide','Vertical 9:16, natural light, phone at eye level, mic if possible, 3–5 takes per script, b-roll on roofs and of the crew.'],
+['you','Send scripts + guide to the client','Remind them of the filming date and deadline (day 9).']]],
+['intakewf','Lead intake workflow','you',4,3,'Everything a lead gets after submitting a form, built and tested.','',[
+['you','Speed-to-lead text + email','Instant reply, the 3 qualifying questions, roof age, address if they have a leak.'],
+['you','14-day chase for unbooked leads','Text, email, calls.'],
+['you','Booking confirmations + day-before reconfirm',''],
+['you','Missed-call text-back',''],
+['you','Team and client notifications','New lead, booked inspection.'],
+['you','Test with an internal test contact','Delete the test contact after.']]],
+['quotewf','Quote workflows','you',6,3,'From inspection done to signed job.','',[
+['you','"Did you send the quote?" reminder','About 1 hour after the inspection ends, text the client. Repeat (e.g. every 24 hours) until they mark it Quote sent.'],
+['you','Quote sent → text + email sequence','Runs until Signed or Lost. Leave a placeholder for the quote video link.'],
+['you','Video watched trigger','When the homeowner watches the quote video, notify the client and your team.'],
+['you','Test the full quote flow','']]],
+['film','Client films ad videos','client',6,4,'Give them about 4 days. Footage in by day 9.','',[
+['client','Client films and sends ad videos',''],
+['you','Reminder the day before the deadline','']]],
+['vslscript','Quote video script + instructions','you',6,2,'The video sent after every quote. Send to the client by day 7.','',[
+['you','Write the quote video script','Who they are, what\'s in the quote, financing, next step.'],
+['you','Send script + filming instructions','Deadline: day 11.']]],
+['vslfilm','Client films quote video','client',8,4,'Give them about 4 days. Draft in by day 11.','',[
+['client','Client films and sends the quote video draft','']]],
+['edit','Edit ad videos','you',9,3,'Editor cuts the ad variations from the client\'s footage.','',[
+['you','Send footage and notes to the editor',''],
+['you','Review cuts and get client approval','In writing (text or email).']]],
+['camp','Build campaign, ad sets, ads','you',11,2,'Campaign ready in draft.','',[
+['you','Campaign optimized for booked inspections',''],
+['you','Location targeting = service area',''],
+['you','Instant form with qualifying questions + consent',''],
+['you','Budget set and ads loaded in draft','Check copy, links, phone number.']]],
+['meta','Connect Meta → GHL and test','you',12,2,'Instant form submits should trigger the texts and emails.','',[
+['you','Connect the instant form to GoHighLevel',''],
+['you','Send booked-inspection events back to Meta',''],
+['you','Full end-to-end test','Form → GHL → texts → booking → reminder → quote sent → follow-up with video.']]],
+['vsledit','Edit quote video + add to workflows','you',12,2,'Turn the client\'s draft into a link with a player.','',[
+['you','Edit and finalize the quote video',''],
+['you','Host it as a link with a player and watch tracking',''],
+['you','Add the link to the quote sent workflow','Replace the placeholder and test again.']]],
+['launch','Launch','go',14,1,'Go live. Day 1 of the 90-day guarantee.','',[
+['you','A2P approved and texting live',''],
+['you','Collect the balance (if 50% plan)',''],
+['you','Client walkthrough (15 min)','The app, where leads show up, how to mark outcomes, the quote reminder.'],
+['you','Launch the ads and record the launch date',''],
+['you','Send the client a "you\'re live" message','']]]
+];
+
+const K='tova-roof-sop-v2';
+let st={c:{},o:{}};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const $=i=>document.getElementById(i);
+
+// Dates are always worked out live from the device clock when the page opens.
+// If no payment date has been entered for this client, day 0 is today.
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const base=()=>{const v=st.paid;if(v){const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)}return today()};
+const day=n=>{const b=base();return new Date(b.getFullYear(),b.getMonth(),b.getDate()+n)};
+const md=n=>day(n).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const span=s=>s[4]>1?`Days ${s[3]}–${s[3]+s[4]-1} · ${md(s[3])} – ${md(s[3]+s[4]-1)} · ${s[4]} days`:`Day ${s[3]} · ${md(s[3])} · 1 day`;
+const isDone=s=>s[7].every((_,j)=>st.c[s[0]+j]);
+
+function dateField(){
+  $('paid').value=st.paid||iso(today());
+  $('dnote').textContent=st.paid?'Saved for this client. Change it any time.':'Showing today. Pick the real payment date to lock the schedule.';
+}
+
+function gantt(){
+  const td=today().getTime();
+  let h='<div></div>';
+  for(let n=0;n<15;n++){const d=day(n),we=d.getDay()%6===0;h+=`<div class="dh${we?' we':''}${d.getTime()===td?' today':''}">${d.toLocaleDateString(undefined,{weekday:'short'})}<b>${d.getDate()}</b>D${n}</div>`}
+  S.forEach((s,r)=>{
+    const ok=isDone(s),row=r+2;
+    h+=`<div class="lab${ok?' ok':''}" style="grid-row:${row}"><a href="#${s[0]}">${s[1]}</a></div>`;
+    for(let n=0;n<15;n++){const we=day(n).getDay()%6===0;h+=`<div class="cell${we?' we':''}" style="grid-row:${row};grid-column:${n+2}"></div>`}
+    h+=`<a class="bar ${s[2]}${ok?' ok':''}" href="#${s[0]}" style="grid-row:${row};grid-column:${s[3]+2}/span ${Math.min(s[4],15-s[3])}" title="${s[1]}: ${s[4]} day${s[4]>1?'s':''}">${s[4]} day${s[4]>1?'s':''}${s[2]==='wait'?' (varies)':''}</a>`;
+  });
+  $('gantt').innerHTML=h;
+  $('launch').textContent=day(14).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+}
+
+function list(){
+  $('steps').innerHTML=S.map((s,i)=>`<section class="st" id="${s[0]}">
+  <div class="st-h"><h3>${i+1}. ${s[1]}</h3><span class="when">${span(s)}</span></div>
+  <p class="goal">${s[5]}</p>${s[6]?`<p class="warn">${s[6]}</p>`:''}
+  <ul class="items">${s[7].map((x,j)=>{const k=s[0]+j;return`<li class="it${st.c[k]?' on':''}${st.o[k]?' open':''}" data-k="${k}">
+  <div class="row"><input type="checkbox" id="c-${k}" ${st.c[k]?'checked':''}><label for="c-${k}">${x[1]}</label>
+  <span class="who ${x[0]}">${x[0]==='client'?'Client':'You'}</span>
+  ${x[2]?`<button class="more" aria-label="Details" aria-expanded="${!!st.o[k]}">⌄</button>`:''}</div>
+  ${x[2]?`<div class="det">${x[2]}</div>`:''}</li>`}).join('')}</ul></section>`).join('');
+}
+function stats(){
+  let all=0,dn=0;S.forEach(s=>s[7].forEach((_,j)=>{all++;if(st.c[s[0]+j])dn++}));
+  const pc=all?Math.round(dn/all*100):0;
+  $('pct').textContent=pc+'%';$('cnt').textContent=`${dn} of ${all} steps done`;$('bar').style.width=pc+'%';
+}
+const all=()=>{dateField();gantt();list();stats()};
+
+$('steps').addEventListener('change',e=>{const li=e.target.closest('.it');if(!li)return;st.c[li.dataset.k]=e.target.checked;li.classList.toggle('on',e.target.checked);save();stats();gantt()});
+$('steps').addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const li=b.closest('.it'),k=li.dataset.k;st.o[k]=!st.o[k];li.classList.toggle('open',st.o[k]);b.setAttribute('aria-expanded',st.o[k]);save()});
+
+for(const id of['client','plan']){const el=$(id);if(st[id])el.value=st[id];el.addEventListener('input',()=>{st[id]=el.value;save()})}
+$('paid').addEventListener('change',()=>{st.paid=$('paid').value||'';save();all()});
+$('hide').checked=!!st.hide;document.body.classList.toggle('hide',!!st.hide);
+$('hide').addEventListener('change',e=>{st.hide=e.target.checked;document.body.classList.toggle('hide',st.hide);save()});
+
+const say=t=>{$('msg').textContent=t;setTimeout(()=>$('msg').textContent='',2500)};
+$('copyClient').addEventListener('click',async()=>{
+  const name=$('client').value||'your company';
+  const lines=S.flatMap(s=>s[7].filter(x=>x[0]==='client').map(x=>`• ${x[1]} (by ${md(s[3]+s[4]-1)})`));
+  const txt=`What we need from ${name} to launch on ${md(14)}:\n\n${lines.join('\n')}\n\nThank you!`;
+  try{await navigator.clipboard.writeText(txt);say('Copied')}catch(e){say('Copy blocked by the browser')}
+});
+let armed=0;
+$('reset').addEventListener('click',e=>{
+  if(!armed){armed=1;e.target.textContent='Tap again to clear everything';setTimeout(()=>{armed=0;e.target.textContent='Start a new client'},3000);return}
+  armed=0;e.target.textContent='Start a new client';st={c:{},o:{}};save();for(const id of['client','plan'])$(id).value='';all();say('Cleared. Day 0 is today until you pick a payment date.');
+});
+
+// If the page stays open past midnight, or is reopened from a background tab, refresh the dates.
+let lastDay=today().getTime();
+const tick=()=>{const t=today().getTime();if(t!==lastDay){lastDay=t;all()}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+window.addEventListener('pageshow',tick);
+setInterval(tick,60000);
+
+all();
+}
+</script>
+</body>
+</html>
